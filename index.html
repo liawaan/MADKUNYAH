@@ -4,196 +4,186 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Madkunyah - Stop Talking, Let's Ngunyah</title>
-    
-    <!-- Google Fonts matching reference screenshots -->
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=Fredoka:wght@400;500;600&family=Montserrat:ital,wght@0,800;0,900;1,700;1,800&family=Outfit:wght@600;700;800&family=Playfair+Display:ital,wght@1,700;1,800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Sniglet:wght@400;800&display=swap" rel="stylesheet">
-    
+
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <div class="full-web-wrapper">
-        
-        <!-- 1. Hero Table Section (Exact Gambar 1 Match - Pure Native Image) -->
-        <section class="hero-section">
-            <div class="hero-img-box">
-                <img src="assets/foto_atas.png" alt="Madkunyah Table Spread" class="hero-table-img">
-            </div>
-        </section>
 
-        <!-- 2. Red Banner Section -->
-        <section class="red-banner">
-            <h1 class="red-banner-title">STOP TALKING, LET’S NGUNYAH</h1>
-            <a href="#menu" class="explore-btn">EXPLORE MENU</a>
-        </section>
+        <header class="site-header">
+            <section class="hero-section">
+                <div class="hero-img-box">
+                    <img src="assets/foto_atas.png" alt="Madkunyah Table Spread" width="1024" height="518" fetchpriority="high" class="hero-table-img">
+                </div>
+            </section>
 
-        <!-- 3. Horizontal Menu Slider Section -->
-        <section class="menu-slider-section" id="menu">
-            <div class="slider-max-width">
-                
-                <div class="slider-container" id="sliderContainer">
-                    <div class="slider-track" id="sliderTrack">
+            <section class="red-banner">
+                <h1 class="red-banner-title">STOP TALKING, LET’S NGUNYAH</h1>
+            </section>
+        </header>
 
-                        <!-- SLIDE 1: MAC SERIES -->
-                        <div class="slide-page" id="slide-mac">
-                            <div class="menu-row">
-                                
-                                <!-- Left: Mac Side Chick -->
-                                <div class="dish-card side-card">
-                                    <div class="plate-img-wrap medium-plate">
-                                        <img src="assets/mac_side_chick.png" alt="Mac with Side Chick" class="circular-crop">
-                                    </div>
-                                    <div class="dish-meta">
-                                        <h2 class="dish-title">MAC WITH SIDE CHICK</h2>
-                                        <p class="dish-desc">garlic chicken, garlic sauce</p>
-                                        <span class="dish-price">45k -125k</span>
-                                    </div>
-                                </div>
+        <main class="menu-section" id="menu">
+            <div class="menu-container">
+                <h2 class="our-menu-title">Our Menu</h2>
 
-                                <!-- Center: Mac Hot Chick (MUCH LARGER & PUSHED LOWER) -->
-                                <div class="dish-card center-card">
-                                    <div class="plate-img-wrap large-plate">
-                                        <img src="assets/mac_hot_chick.png" alt="Mac with Hot Chick" class="circular-crop">
-                                    </div>
-                                    <div class="dish-meta">
-                                        <h2 class="dish-title">MAC WITH HOT CHICK</h2>
-                                        <p class="dish-desc">nashville chicken, canes sauce</p>
-                                        <span class="dish-price">45k -125k</span>
-                                    </div>
-                                </div>
-
-                                <!-- Right: Mac Both Chick -->
-                                <div class="dish-card side-card">
-                                    <div class="plate-img-wrap medium-plate">
-                                        <img src="assets/mac_both_chick.png" alt="Mac with Both Chick" class="circular-crop">
-                                    </div>
-                                    <div class="dish-meta">
-                                        <h2 class="dish-title">MAC WITH BOTH CHICK</h2>
-                                        <p class="dish-desc">garlic & nashville chicken with both sauce</p>
-                                        <span class="dish-price">45k -125k</span>
-                                    </div>
-                                </div>
-
+                <!-- Category 1: Mac And Cheese (Left Aligned) -->
+                <section class="menu-category category-left" aria-labelledby="cat-mac">
+                    <h3 class="category-title" id="cat-mac">Mac And Cheese</h3>
+                    <div class="menu-grid">
+                        <article class="dish-card" tabindex="0" role="button" aria-pressed="false" aria-label="Mac with Side Chick, 45k - 125k">
+                            <div class="plate-img-wrap">
+                                <img src="assets/mac_side_chick.png" alt="Mac with Side Chick" width="1080" height="1080" loading="lazy" class="circular-crop">
                             </div>
-                        </div>
-
-                        <!-- SLIDE 2: FRIES SERIES -->
-                        <div class="slide-page" id="slide-fries">
-                            <div class="menu-row">
-                                
-                                <!-- Left: Fries Hot Chick -->
-                                <div class="dish-card side-card">
-                                    <div class="plate-img-wrap medium-plate">
-                                        <img src="assets/fries_hot_chick.png" alt="Fries with Hot Chick" class="circular-crop">
-                                    </div>
-                                    <div class="dish-meta">
-                                        <h2 class="dish-title">FRIES WITH HOT CHICK</h2>
-                                        <p class="dish-desc">spicy fries, nashville chicken, canes sauce</p>
-                                        <span class="dish-price">45k - 125k</span>
-                                    </div>
-                                </div>
-
-                                <!-- Center: Fries Side Chick (LARGER & LOWER) -->
-                                <div class="dish-card center-card">
-                                    <div class="plate-img-wrap large-plate">
-                                        <img src="assets/fries_side_chick.png" alt="Fries with Side Chick" class="circular-crop">
-                                    </div>
-                                    <div class="dish-meta">
-                                        <h2 class="dish-title">FRIES WITH HOT CHICK</h2>
-                                        <p class="dish-desc">smoky fries ,garlic chicken, garlic sauce</p>
-                                        <span class="dish-price">45k - 125k</span>
-                                    </div>
-                                </div>
-
-                                <!-- Right: Fries Both Chick -->
-                                <div class="dish-card side-card">
-                                    <div class="plate-img-wrap medium-plate">
-                                        <img src="assets/fries_both_chick.png" alt="Fries with Both Chick" class="circular-crop">
-                                    </div>
-                                    <div class="dish-meta">
-                                        <h2 class="dish-title">FRIES WITH BOTH CHICK</h2>
-                                        <p class="dish-desc">spicy & smoky fries, garlic & nashville chicken with both sauce</p>
-                                        <span class="dish-price">45k - 125k</span>
-                                    </div>
-                                </div>
-
+                            <div class="dish-meta">
+                                <h4 class="dish-title">MAC WITH SIDE CHICK</h4>
+                                <p class="dish-desc">garlic chicken, garlic sauce</p>
+                                <span class="dish-price">45k - 125k</span>
                             </div>
-                        </div>
+                        </article>
 
-                        <!-- SLIDE 3: RICE SERIES -->
-                        <div class="slide-page" id="slide-rice">
-                            <div class="menu-row">
-                                
-                                <!-- Left: Rice Hot Chick -->
-                                <div class="dish-card side-card">
-                                    <div class="plate-img-wrap medium-plate">
-                                        <img src="assets/rice_both_chick.png" alt="Rice with Hot Chick" class="circular-crop">
-                                    </div>
-                                    <div class="dish-meta">
-                                        <h2 class="dish-title">RICE WITH HOT CHICK</h2>
-                                        <p class="dish-desc">nashville chicken, canes sauce</p>
-                                        <span class="dish-price">35K– 55K</span>
-                                    </div>
-                                </div>
-
-                                <!-- Center: Rice Side Chick (MUCH LARGER & PUSHED LOWER DOWN) -->
-                                <div class="dish-card center-card">
-                                    <div class="plate-img-wrap large-plate">
-                                        <img src="assets/rice_side_chick.png" alt="Rice with Side Chick" class="circular-crop">
-                                    </div>
-                                    <div class="dish-meta">
-                                        <h2 class="dish-title">RICE WITH SIDE CHICK</h2>
-                                        <p class="dish-desc">garlic chicken, garlic sauce</p>
-                                        <span class="dish-price">35K– 55K</span>
-                                    </div>
-                                </div>
-
-                                <!-- Right: Rice Both Chick -->
-                                <div class="dish-card side-card">
-                                    <div class="plate-img-wrap medium-plate">
-                                        <img src="assets/rice_hot_chick.png" alt="Rice with Both Chick" class="circular-crop">
-                                    </div>
-                                    <div class="dish-meta">
-                                        <h2 class="dish-title">RICE WITH BOTH CHICK</h2>
-                                        <p class="dish-desc">garlic & nashville chicken with both sauce</p>
-                                        <span class="dish-price">35K– 55K</span>
-                                    </div>
-                                </div>
-
+                        <article class="dish-card" tabindex="0" role="button" aria-pressed="false" aria-label="Mac with Hot Chick, 45k - 125k">
+                            <div class="plate-img-wrap">
+                                <img src="assets/mac_hot_chick.png" alt="Mac with Hot Chick" width="1080" height="1080" loading="lazy" class="circular-crop">
                             </div>
-                        </div>
+                            <div class="dish-meta">
+                                <h4 class="dish-title">MAC WITH HOT CHICK</h4>
+                                <p class="dish-desc">nashville chicken, canes sauce</p>
+                                <span class="dish-price">45k - 125k</span>
+                            </div>
+                        </article>
 
+                        <article class="dish-card" tabindex="0" role="button" aria-pressed="false" aria-label="Mac with Both Chick, 45k - 125k">
+                            <div class="plate-img-wrap">
+                                <img src="assets/mac_both_chick.png" alt="Mac with Both Chick" width="1080" height="1080" loading="lazy" class="circular-crop">
+                            </div>
+                            <div class="dish-meta">
+                                <h4 class="dish-title">MAC WITH BOTH CHICK</h4>
+                                <p class="dish-desc">garlic &amp; nashville chicken with both sauce</p>
+                                <span class="dish-price">45k - 125k</span>
+                            </div>
+                        </article>
                     </div>
-                </div>
+                </section>
 
-                <!-- Custom Line Arrow Controls -->
-                <div class="slider-arrows-nav">
-                    <button class="line-arrow-btn prev-slide-btn disabled" id="prevSlide" aria-label="Previous Slide">
-                        <svg width="44" height="16" viewBox="0 0 44 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M44 8H3M3 8L11 1M3 9L11 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </button>
-                    <button class="line-arrow-btn next-slide-btn" id="nextSlide" aria-label="Next Slide">
-                        <svg width="44" height="16" viewBox="0 0 44 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M0 8H41M41 8L33 1M41 8L33 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </button>
-                </div>
+                <!-- Category 2: Fries (Right Aligned) -->
+                <section class="menu-category category-right" aria-labelledby="cat-fries">
+                    <h3 class="category-title" id="cat-fries">Fries</h3>
+                    <div class="menu-grid">
+                        <article class="dish-card" tabindex="0" role="button" aria-pressed="false" aria-label="Fries with Hot Chick, 45k - 125k">
+                            <div class="plate-img-wrap">
+                                <img src="assets/fries_hot_chick.png" alt="Fries with Hot Chick" width="1080" height="1080" loading="lazy" class="circular-crop">
+                            </div>
+                            <div class="dish-meta">
+                                <h4 class="dish-title">FRIES WITH HOT CHICK</h4>
+                                <p class="dish-desc">spicy fries, nashville chicken, canes sauce</p>
+                                <span class="dish-price">45k - 125k</span>
+                            </div>
+                        </article>
 
+                        <article class="dish-card" tabindex="0" role="button" aria-pressed="false" aria-label="Fries with Side Chick, 45k - 125k">
+                            <div class="plate-img-wrap">
+                                <img src="assets/fries_side_chick.png" alt="Fries with Side Chick" width="1080" height="1080" loading="lazy" class="circular-crop">
+                            </div>
+                            <div class="dish-meta">
+                                <h4 class="dish-title">FRIES WITH SIDE CHICK</h4>
+                                <p class="dish-desc">smoky fries, garlic chicken, garlic sauce</p>
+                                <span class="dish-price">45k - 125k</span>
+                            </div>
+                        </article>
+
+                        <article class="dish-card" tabindex="0" role="button" aria-pressed="false" aria-label="Fries with Both Chick, 45k - 125k">
+                            <div class="plate-img-wrap">
+                                <img src="assets/fries_both_chick.png" alt="Fries with Both Chick" width="1080" height="1080" loading="lazy" class="circular-crop">
+                            </div>
+                            <div class="dish-meta">
+                                <h4 class="dish-title">FRIES WITH BOTH CHICK</h4>
+                                <p class="dish-desc">spicy &amp; smoky fries, garlic &amp; nashville chicken with both sauce</p>
+                                <span class="dish-price">45k - 125k</span>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Category 3: Rice (Left Aligned) -->
+                <section class="menu-category category-left" aria-labelledby="cat-rice">
+                    <h3 class="category-title" id="cat-rice">Rice</h3>
+                    <div class="menu-grid">
+                        <article class="dish-card" tabindex="0" role="button" aria-pressed="false" aria-label="Rice with Hot Chick, 35K - 55K">
+                            <div class="plate-img-wrap">
+                                <img src="assets/rice_both_chick.png" alt="Rice with Hot Chick" width="1080" height="1080" loading="lazy" class="circular-crop">
+                            </div>
+                            <div class="dish-meta">
+                                <h4 class="dish-title">RICE WITH HOT CHICK</h4>
+                                <p class="dish-desc">nashville chicken, canes sauce</p>
+                                <span class="dish-price">35K - 55K</span>
+                            </div>
+                        </article>
+
+                        <article class="dish-card" tabindex="0" role="button" aria-pressed="false" aria-label="Rice with Side Chick, 35K - 55K">
+                            <div class="plate-img-wrap">
+                                <img src="assets/rice_side_chick.png" alt="Rice with Side Chick" width="1080" height="1080" loading="lazy" class="circular-crop">
+                            </div>
+                            <div class="dish-meta">
+                                <h4 class="dish-title">RICE WITH SIDE CHICK</h4>
+                                <p class="dish-desc">garlic chicken, garlic sauce</p>
+                                <span class="dish-price">35K - 55K</span>
+                            </div>
+                        </article>
+
+                        <article class="dish-card" tabindex="0" role="button" aria-pressed="false" aria-label="Rice with Both Chick, 35K - 55K">
+                            <div class="plate-img-wrap">
+                                <img src="assets/rice_hot_chick.png" alt="Rice with Both Chick" width="1080" height="1080" loading="lazy" class="circular-crop">
+                            </div>
+                            <div class="dish-meta">
+                                <h4 class="dish-title">RICE WITH BOTH CHICK</h4>
+                                <p class="dish-desc">garlic &amp; nashville chicken with both sauce</p>
+                                <span class="dish-price">35K - 55K</span>
+                            </div>
+                        </article>
+                    </div>
+                </section>
             </div>
-        </section>
+        </main>
 
-        <!-- 4. Clean Storefront Photo with Copyable HTML Address Overlay -->
         <footer class="storefront-section">
             <div class="storefront-wrapper">
-                <img src="assets/foto_bawah.jpg" alt="Madkunyah Storefront & Outlets" class="storefront-img">
-                
+                <img src="assets/foto_bawah.jpg" alt="Madkunyah Storefront & Outlets" width="1024" height="224" loading="lazy" class="storefront-img">
+
                 <div class="storefront-overlay">
                     <div class="left-col">
-                        <p>Jl. Kemang Timur Dalam No. 9b</p>
-                        <p>Jl. Cipinang Cempedak II No. 22</p>
+                        <div class="address-row">
+                            <p class="street-name">Jl. Kemang Timur Dalam No. 9b</p>
+                            <a href="https://maps.app.goo.gl/c3UixQUV7u4D4HXF9" target="_blank" rel="noopener noreferrer" class="gmaps-link">
+                                <svg class="gmaps-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                                    <path fill="#1A73E8" d="M12 2C8.13 2 5 5.13 5 9c0 1.74.5 3.37 1.41 4.84.95 1.54 2.2 2.86 3.16 4.4.47.75.81 1.45 1.17 2.26.26.55.47 1.5 1.26 1.5s1-.95 1.25-1.5c.37-.81.7-1.51 1.17-2.26.96-1.53 2.21-2.85 3.16-4.4C18.5 12.37 19 10.74 19 9c0-3.87-3.13-7-7-7z"/>
+                                    <path fill="#EA4335" d="M12 2C9.24 2 6.86 3.6 5.72 5.93l4.18 3.51C10.35 8.59 11.12 8 12 8V2z"/>
+                                    <path fill="#FBBC04" d="M5.72 5.93C5.26 6.86 5 7.9 5 9c0 1.74.5 3.37 1.41 4.84l3.49-4.4-4.18-3.51z"/>
+                                    <path fill="#34A853" d="M12 22c.79 0 1-.95 1.25-1.5.37-.81.7-1.51 1.17-2.26.96-1.53 2.21-2.85 3.16-4.4.65-1.05 1.07-2.18 1.27-3.34H12v12z"/>
+                                    <path fill="#4285F4" d="M12 2v6c1.66 0 3 1.34 3 3 0 .88-.39 1.67-1 2.22l3.85 2.75C18.57 14.37 19 12.74 19 9c0-3.87-3.13-7-7-7z"/>
+                                    <circle fill="#FFFFFF" cx="12" cy="9" r="2.7"/>
+                                </svg>
+                                <span>Lihat di Google Maps</span>
+                            </a>
+                        </div>
+                        <div class="address-row">
+                            <p class="street-name">Jl. Cipinang Cempedak II No. 22</p>
+                            <a href="https://maps.app.goo.gl/xrwhGDcdEDyY9mzp9" target="_blank" rel="noopener noreferrer" class="gmaps-link">
+                                <svg class="gmaps-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                                    <path fill="#1A73E8" d="M12 2C8.13 2 5 5.13 5 9c0 1.74.5 3.37 1.41 4.84.95 1.54 2.2 2.86 3.16 4.4.47.75.81 1.45 1.17 2.26.26.55.47 1.5 1.26 1.5s1-.95 1.25-1.5c.37-.81.7-1.51 1.17-2.26.96-1.53 2.21-2.85 3.16-4.4C18.5 12.37 19 10.74 19 9c0-3.87-3.13-7-7-7z"/>
+                                    <path fill="#EA4335" d="M12 2C9.24 2 6.86 3.6 5.72 5.93l4.18 3.51C10.35 8.59 11.12 8 12 8V2z"/>
+                                    <path fill="#FBBC04" d="M5.72 5.93C5.26 6.86 5 7.9 5 9c0 1.74.5 3.37 1.41 4.84l3.49-4.4-4.18-3.51z"/>
+                                    <path fill="#34A853" d="M12 22c.79 0 1-.95 1.25-1.5.37-.81.7-1.51 1.17-2.26.96-1.53 2.21-2.85 3.16-4.4.65-1.05 1.07-2.18 1.27-3.34H12v12z"/>
+                                    <path fill="#4285F4" d="M12 2v6c1.66 0 3 1.34 3 3 0 .88-.39 1.67-1 2.22l3.85 2.75C18.57 14.37 19 12.74 19 9c0-3.87-3.13-7-7-7z"/>
+                                    <circle fill="#FFFFFF" cx="12" cy="9" r="2.7"/>
+                                </svg>
+                                <span>Lihat di Google Maps</span>
+                            </a>
+                        </div>
                     </div>
                     <div class="right-col">
                         <p class="company-heading">PT. SINERGI KULINER MANDIRI</p>

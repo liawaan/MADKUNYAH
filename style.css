@@ -1,14 +1,10 @@
-/* ==========================================================================
-   Madkunyah 100% Screenshot Match Layout Stylesheet (Perfect Mobile Overlay Fix)
-   ========================================================================== */
-
 :root {
     --bg-cream: #FAF5E8;
     --red-banner: #B62A23;
     --green-title: #133E23;
-    --price-red: #DE5041;
-    --arrow-red: #DE5041;
-    
+    --price-red: #C4382A;
+    --ink-dark: #111111;
+
     --font-banner: 'Fredoka', 'Sniglet', 'Bricolage Grotesque', sans-serif;
     --font-title: 'Montserrat', sans-serif;
     --font-desc: 'Playfair Display', serif;
@@ -24,7 +20,7 @@
 
 html, body {
     background-color: var(--bg-cream);
-    color: #111111;
+    color: var(--ink-dark);
     font-family: var(--font-title);
     overflow-x: hidden;
     scroll-behavior: smooth;
@@ -32,18 +28,17 @@ html, body {
     width: 100%;
 }
 
-/* Keyframe Animations */
+a[href],
+button,
+[role="button"] {
+    cursor: pointer;
+}
+
 @keyframes heroFadeIn {
     0% { opacity: 0; transform: scale(1.03); }
     100% { opacity: 1; transform: scale(1); }
 }
 
-@keyframes floatGentle {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
-}
-
-/* Full Width Web Wrapper */
 .full-web-wrapper {
     width: 100%;
     margin: 0 auto;
@@ -75,8 +70,10 @@ html, body {
     transition: transform 0.8s ease;
 }
 
-.hero-img-box:hover .hero-table-img {
-    transform: scale(1.02);
+@media (hover: hover) and (pointer: fine) {
+    .hero-img-box:hover .hero-table-img {
+        transform: scale(1.02);
+    }
 }
 
 /* 2. Red Banner Section */
@@ -88,11 +85,10 @@ html, body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 1.2rem;
     width: 100%;
     position: relative;
     overflow: hidden;
-    box-shadow: inset 0 6px 12px rgba(0,0,0,0.15), inset 0 -6px 12px rgba(0,0,0,0.15);
+    box-shadow: inset 0 6px 12px rgba(0, 0, 0, 0.15), inset 0 -6px 12px rgba(0, 0, 0, 0.15);
 }
 
 .red-banner-title {
@@ -103,127 +99,108 @@ html, body {
     letter-spacing: 0.04em;
     text-transform: uppercase;
     line-height: 1.25;
-    text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
     white-space: nowrap;
     width: 100%;
-    transition: transform 0.3s ease, letter-spacing 0.3s ease;
+    transition: letter-spacing 0.3s ease;
 }
 
-.red-banner:hover .red-banner-title {
-    letter-spacing: 0.06em;
+@media (hover: hover) and (pointer: fine) {
+    .red-banner:hover .red-banner-title {
+        letter-spacing: 0.06em;
+    }
 }
 
-.explore-btn {
-    display: inline-block;
-    background-color: rgba(0, 0, 0, 0.22);
-    color: #FFFFFF;
-    font-family: var(--font-price);
-    font-weight: 700;
-    font-size: 0.88rem;
-    padding: 0.55rem 2rem;
-    border-radius: 4px;
-    text-decoration: none;
-    letter-spacing: 0.08em;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-    position: relative;
-    overflow: hidden;
-}
-
-.explore-btn::before {
-    content: '';
-    position: absolute;
-    top: 0; left: -100%;
-    width: 100%; height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-    transition: left 0.6s ease;
-}
-
-.explore-btn:hover::before {
-    left: 100%;
-}
-
-.explore-btn:hover {
-    background-color: #FFFFFF;
-    color: var(--red-banner);
-    transform: translateY(-3px) scale(1.04);
-    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.3);
-}
-
-/* 3. Horizontal Menu Slider Section */
-.menu-slider-section {
-    padding: 4.5rem 0 3.5rem 0;
+/* 3. Vertical Menu Section */
+.menu-section {
+    padding: clamp(3rem, 6vw, 5rem) 0 clamp(3rem, 6vw, 4.5rem);
     background-color: var(--bg-cream);
     position: relative;
     width: 100%;
 }
 
-.slider-max-width {
+.menu-container {
     max-width: 1140px;
     margin: 0 auto;
-    padding: 0 1.5rem;
+    padding: 0 clamp(1.25rem, 4vw, 2rem);
 }
 
-.slider-container {
-    width: 100%;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
+.our-menu-title {
+    font-family: var(--font-banner);
+    font-size: clamp(2.4rem, 5.5vw, 4rem);
+    font-weight: 600;
+    color: var(--green-title);
+    text-align: center;
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
 }
 
-.slider-container::-webkit-scrollbar {
-    display: none;
+.menu-category {
+    margin-bottom: clamp(3.5rem, 6.5vw, 5.5rem);
 }
 
-.slider-track {
-    display: flex;
-    width: 100%;
+.menu-category:last-child {
+    margin-bottom: 0;
 }
 
-.slide-page {
-    flex: 0 0 100%;
-    min-width: 100%;
-    scroll-snap-align: start;
-    padding: 1rem 0.5rem 2rem 0.5rem;
+.category-title {
+    font-family: var(--font-title);
+    font-size: clamp(1.45rem, 3vw, 2.15rem);
+    font-weight: 900;
+    color: var(--red-banner);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
 }
 
-.menu-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1.5rem;
+.category-left .category-title {
+    text-align: left;
 }
 
-/* Dish Card & Circular Crop */
+.category-right .category-title {
+    text-align: right;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3vw, 2.75rem);
+    align-items: start;
+}
+
+/* Dish Card & Pop-Up Interaction */
 .dish-card {
-    flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
-    opacity: 0.95;
+    padding: 0.75rem 0.5rem 1rem;
+    border-radius: 20px;
+    position: relative;
+    z-index: 1;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.dish-card:hover {
-    transform: translateY(-10px);
-    opacity: 1;
+.dish-card:focus-visible {
+    outline: 3px solid var(--red-banner);
+    outline-offset: 6px;
 }
 
-/* Circular Crop Wrapper */
 .plate-img-wrap {
+    width: min(100%, 280px);
+    aspect-ratio: 1 / 1;
     border-radius: 50%;
     overflow: hidden;
-    aspect-ratio: 1 / 1;
-    margin-bottom: 1.2rem;
-    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.16);
+    margin-bottom: 1.25rem;
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.14);
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #FAF5E8;
-    transition: box-shadow 0.4s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    background-color: var(--bg-cream);
+    transition: box-shadow 0.32s ease, transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .circular-crop {
@@ -232,37 +209,9 @@ html, body {
     object-fit: cover;
     border-radius: 50%;
     display: block;
-    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    transition: transform 0.38s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-.dish-card:hover .plate-img-wrap {
-    box-shadow: 0 24px 44px rgba(222, 80, 65, 0.28);
-}
-
-.dish-card:hover .circular-crop {
-    transform: scale(1.08) rotate(3deg);
-}
-
-/* Medium Side Plates (Left & Right) */
-.medium-plate {
-    width: 270px;
-    height: 270px;
-}
-
-/* Large Center Plate (MUCH LARGER & PUSHED LOWER DOWN) */
-.center-card {
-    margin-top: 4rem;
-    z-index: 2;
-    animation: floatGentle 4s ease-in-out infinite;
-}
-
-.large-plate {
-    width: 380px;
-    height: 380px;
-    box-shadow: 0 22px 42px rgba(0, 0, 0, 0.22);
-}
-
-/* Dish Meta Typography */
 .dish-meta {
     display: flex;
     flex-direction: column;
@@ -271,95 +220,86 @@ html, body {
 
 .dish-title {
     font-family: var(--font-title);
-    font-size: 1.25rem;
+    font-size: clamp(1rem, 1.6vw, 1.25rem);
     font-weight: 900;
     color: var(--green-title);
     text-transform: uppercase;
-    margin-bottom: 0.3rem;
-    line-height: 1.2;
+    margin-bottom: 0.35rem;
+    line-height: 1.25;
     letter-spacing: -0.01em;
-    transition: color 0.3s ease, transform 0.3s ease;
-}
-
-.dish-card:hover .dish-title {
-    color: var(--red-banner);
-    transform: translateY(-2px);
-}
-
-.center-card .dish-title {
-    font-size: 1.5rem;
+    transition: color 0.25s ease;
 }
 
 .dish-desc {
     font-family: var(--font-desc);
     font-style: italic;
     font-weight: 700;
-    font-size: 0.9rem;
-    color: #111111;
-    margin-bottom: 0.4rem;
-    line-height: 1.3;
-}
-
-.center-card .dish-desc {
-    font-size: 1rem;
+    font-size: clamp(0.88rem, 1.25vw, 0.98rem);
+    color: var(--ink-dark);
+    margin-bottom: 0.45rem;
+    line-height: 1.35;
+    max-width: 28ch;
 }
 
 .dish-price {
     font-family: var(--font-price);
     font-weight: 700;
-    font-size: 1.15rem;
+    font-size: clamp(1.05rem, 1.5vw, 1.2rem);
     color: var(--price-red);
-    transition: transform 0.3s ease;
+    transition: transform 0.28s ease;
 }
 
-.dish-card:hover .dish-price {
-    transform: scale(1.08);
+/* Desktop hover pop-up */
+@media (hover: hover) and (pointer: fine) {
+    .dish-card:hover {
+        transform: translateY(-16px) scale(1.06);
+        z-index: 3;
+    }
+
+    .dish-card:hover .plate-img-wrap {
+        box-shadow: 0 26px 46px rgba(182, 42, 35, 0.26);
+    }
+
+    .dish-card:hover .circular-crop {
+        transform: scale(1.07);
+    }
+
+    .dish-card:hover .dish-title {
+        color: var(--red-banner);
+    }
+
+    .dish-card:hover .dish-price {
+        transform: scale(1.07);
+    }
 }
 
-.center-card .dish-price {
-    font-size: 1.3rem;
+/* Android / touch tap & keyboard pop-up state */
+.dish-card.is-popped {
+    transform: translateY(-16px) scale(1.06);
+    z-index: 3;
 }
 
-/* Custom Line Arrow Navigation Controls */
-.slider-arrows-nav {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 3rem;
-    margin-top: 3.5rem;
+.dish-card.is-popped .plate-img-wrap {
+    box-shadow: 0 26px 46px rgba(182, 42, 35, 0.26);
 }
 
-.line-arrow-btn {
-    background: none;
-    border: none;
-    color: var(--arrow-red);
-    cursor: pointer;
-    padding: 0.6rem 1.4rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-    opacity: 1;
+.dish-card.is-popped .circular-crop {
+    transform: scale(1.07);
 }
 
-.line-arrow-btn svg {
-    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+.dish-card.is-popped .dish-title {
+    color: var(--red-banner);
 }
 
-.line-arrow-btn.disabled {
-    opacity: 0.3;
-    cursor: default;
+.dish-card.is-popped .dish-price {
+    transform: scale(1.07);
 }
 
-.prev-slide-btn:not(.disabled):hover svg {
-    transform: translateX(-6px) scale(1.15);
+.dish-card:active {
+    transform: translateY(-12px) scale(1.04);
 }
 
-.next-slide-btn:not(.disabled):hover svg {
-    transform: translateX(6px) scale(1.15);
-}
-
-/* 4. Storefront Footer Banner Section (Desktop) */
+/* 4. Storefront Footer Banner Section */
 .storefront-section {
     position: relative;
     width: 100%;
@@ -380,12 +320,14 @@ html, body {
     display: block;
     object-fit: cover;
     object-position: center;
-    filter: brightness(0.60) contrast(1.05);
+    filter: brightness(0.58) contrast(1.05);
     transition: filter 0.4s ease;
 }
 
-.storefront-wrapper:hover .storefront-img {
-    filter: brightness(0.70) contrast(1.08);
+@media (hover: hover) and (pointer: fine) {
+    .storefront-wrapper:hover .storefront-img {
+        filter: brightness(0.68) contrast(1.08);
+    }
 }
 
 .storefront-overlay {
@@ -394,14 +336,15 @@ html, body {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    padding: clamp(0.6rem, 3.2vw, 2.5rem) clamp(0.7rem, 3.6vw, 3.5rem);
+    gap: 1.5rem;
+    padding: clamp(0.6rem, 2.8vw, 2.2rem) clamp(0.85rem, 3.6vw, 3.5rem);
     color: #FFFFFF;
     font-family: var(--font-address);
-    font-size: clamp(0.48rem, 1.25vw, 1.05rem);
+    font-size: clamp(0.68rem, 1.15vw, 1rem);
     font-weight: 500;
     line-height: 1.35;
-    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
-    background: linear-gradient(180deg, rgba(0,0,0,0) 25%, rgba(0,0,0,0.65) 100%);
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 15%, rgba(0, 0, 0, 0.72) 100%);
     pointer-events: auto;
     user-select: text;
     z-index: 5;
@@ -409,159 +352,205 @@ html, body {
 
 .left-col {
     text-align: left;
-    margin-bottom: 0.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    margin-bottom: 0.2rem;
 }
 
-.left-col p {
-    margin-bottom: 0.2rem;
+.address-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+}
+
+.street-name {
+    margin: 0;
+}
+
+.gmaps-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+    background-color: rgba(0, 0, 0, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: clamp(0.65rem, 0.95vw, 0.85rem);
+    font-weight: 600;
+    line-height: 1.2;
+    text-shadow: none;
+    white-space: nowrap;
+    transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+}
+
+.gmaps-icon {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    display: block;
+}
+
+.gmaps-link:hover {
+    background-color: #FFFFFF;
+    color: var(--ink-dark);
+    border-color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+.gmaps-link:active {
+    transform: translateY(0);
+}
+
+.gmaps-link:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 3px;
 }
 
 .right-col {
     text-align: right;
+    flex-shrink: 0;
+}
+
+.right-col p {
+    margin-bottom: 0.15rem;
+}
+
+.right-col p:last-child {
+    margin-bottom: 0;
 }
 
 .right-col .company-heading {
     font-weight: 800;
-    margin-bottom: 0.3rem;
+    margin-bottom: 0.25rem;
     letter-spacing: 0.02em;
-    font-size: clamp(0.55rem, 1.35vw, 1.15rem);
+    font-size: clamp(0.72rem, 1.25vw, 1.1rem);
 }
 
-/* Responsive Scaling for Tablets */
-@media (max-width: 992px) {
-    .medium-plate {
-        width: 190px;
-        height: 190px;
+/* Tablet Layout */
+@media (max-width: 900px) {
+    .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2rem 1.5rem;
     }
-    .large-plate {
-        width: 270px;
-        height: 270px;
+
+    .plate-img-wrap {
+        width: min(100%, 240px);
     }
-    .center-card {
-        margin-top: 2.5rem;
-    }
-    .dish-title {
-        font-size: 1rem;
-    }
-    .center-card .dish-title {
-        font-size: 1.2rem;
+
+    .storefront-overlay {
+        padding: 1rem 1.25rem;
+        gap: 1rem;
     }
 }
 
-/* Smartphone Mobile Optimization (Fluid Un-cropped Contain & Fluid Clamp Text) */
+/* Mobile Layout */
 @media (max-width: 680px) {
     .red-banner {
-        padding: 1.8rem 0.5rem;
-    }
-    .red-banner-title {
-        font-size: clamp(0.85rem, 4.3vw, 1.4rem);
-        white-space: nowrap;
-    }
-    .explore-btn {
-        font-size: 0.76rem;
-        padding: 0.4rem 1.4rem;
-    }
-    .slider-max-width {
-        padding: 0 0.5rem;
-    }
-    .slide-page {
-        padding: 0.5rem 0.2rem 1.5rem 0.2rem;
-    }
-    .menu-row {
-        gap: 0.4rem;
-        justify-content: space-evenly;
-        align-items: flex-end;
-    }
-    
-    /* Proportional Mobile Plate Sizes */
-    .medium-plate {
-        width: 96px;
-        height: 96px;
-        margin-bottom: 0.6rem;
-    }
-    .large-plate {
-        width: 140px;
-        height: 140px;
-        margin-bottom: 0.6rem;
-    }
-    .center-card {
-        margin-top: 1.2rem;
-    }
-    .dish-title {
-        font-size: 0.72rem;
-        margin-bottom: 0.15rem;
-    }
-    .center-card .dish-title {
-        font-size: 0.85rem;
-    }
-    .dish-desc {
-        font-size: 0.62rem;
-        margin-bottom: 0.2rem;
-    }
-    .center-card .dish-desc {
-        font-size: 0.68rem;
-    }
-    .dish-price {
-        font-size: 0.72rem;
-    }
-    .center-card .dish-price {
-        font-size: 0.85rem;
+        padding: 1.8rem 0.75rem;
     }
 
-    /* Fluid Un-cropped Contain Storefront (100% Un-cropped Photo + Copyable HTML Overlay) */
+    .red-banner-title {
+        font-size: clamp(0.9rem, 4.3vw, 1.45rem);
+        white-space: nowrap;
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+        gap: 2.25rem;
+    }
+
+    .dish-card {
+        max-width: 320px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .plate-img-wrap {
+        width: min(100%, 230px);
+        margin-bottom: 1rem;
+    }
+
+    .dish-title {
+        font-size: 1.05rem;
+    }
+
+    .dish-desc {
+        font-size: 0.9rem;
+    }
+
+    .dish-price {
+        font-size: 1.08rem;
+    }
+
     .storefront-section {
         margin-top: 1.5rem;
     }
 
-    .storefront-wrapper {
-        position: relative;
-        width: 100%;
-        display: block;
-        background-color: #0A0A0A;
-    }
-
     .storefront-img {
-        width: 100%;
-        height: auto;
-        display: block;
-        object-fit: contain; /* 100% PRESERVES THE ENTIRE PHOTO WITH ZERO CROPPING TOP, BOTTOM, LEFT, OR RIGHT! */
-        filter: brightness(0.60) contrast(1.05);
+        object-fit: contain;
+        filter: brightness(0.72) contrast(1.05);
     }
 
     .storefront-overlay {
-        position: absolute;
-        inset: 0;
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-end;
-        padding: 0.45rem 0.4rem;
-        color: #FFFFFF;
-        font-family: var(--font-address);
-        font-size: clamp(0.38rem, 1.9vw, 0.52rem);
-        font-weight: 500;
-        line-height: 1.2;
-        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
-        background: linear-gradient(180deg, rgba(0,0,0,0) 15%, rgba(0,0,0,0.75) 85%);
-        z-index: 5;
+        position: static;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.25rem;
+        padding: 1.25rem 1.25rem 1.75rem;
+        background: #0A0A0A;
+        font-size: 0.88rem;
+        line-height: 1.45;
+        text-shadow: none;
     }
 
     .left-col {
-        max-width: 48%;
-        margin-bottom: 0.05rem;
+        width: 100%;
+        gap: 0.85rem;
+        margin-bottom: 0;
+    }
+
+    .address-row {
+        gap: 0.5rem;
+    }
+
+    .gmaps-link {
+        min-height: 44px;
+        padding: 0.5rem 0.9rem;
+        font-size: 0.82rem;
     }
 
     .right-col {
-        max-width: 50%;
-        text-align: right;
-    }
-
-    .left-col p, .right-col p {
-        margin-bottom: 0.05rem;
+        width: 100%;
+        text-align: left;
+        padding-top: 0.75rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.16);
     }
 
     .right-col .company-heading {
-        font-size: clamp(0.42rem, 2.1vw, 0.56rem);
-        font-weight: 800;
-        margin-bottom: 0.06rem;
+        font-size: 0.95rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .dish-card:hover,
+    .dish-card.is-popped,
+    .dish-card:active {
+        transform: none;
+    }
+
+    .dish-card:hover .circular-crop,
+    .dish-card.is-popped .circular-crop {
+        transform: none;
     }
 }

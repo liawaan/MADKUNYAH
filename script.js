@@ -1,37 +1,56 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const sliderContainer = document.getElementById('sliderContainer');
-    const prevBtn = document.getElementById('prevSlide');
-    const nextBtn = document.getElementById('nextSlide');
+    const dishCards = Array.from(document.querySelectorAll('.dish-card'));
+    if (!dishCards.length) return;
 
-    if (!sliderContainer || !prevBtn || !nextBtn) return;
-
-    function updateArrowState() {
-        const scrollLeft = sliderContainer.scrollLeft;
-        const maxScrollLeft = sliderContainer.scrollWidth - sliderContainer.clientWidth;
-
-        if (scrollLeft <= 10) {
-            prevBtn.classList.add('disabled');
-        } else {
-            prevBtn.classList.remove('disabled');
-        }
-
-        if (scrollLeft >= maxScrollLeft - 10) {
-            nextBtn.classList.add('disabled');
-        } else {
-            nextBtn.classList.remove('disabled');
-        }
+    function clearPopped(exceptCard = null) {
+        dishCards.forEach((card) => {
+            if (card !== exceptCard && card.classList.contains('is-popped')) {
+                card.classList.remove('is-popped');
+                card.setAttribute('aria-pressed', 'false');
+            }
+        });
     }
 
-    nextBtn.addEventListener('click', () => {
-        const pageWidth = sliderContainer.clientWidth;
-        sliderContainer.scrollBy({ left: pageWidth, behavior: 'smooth' });
+    function toggleCard(card) {
+        const willPop = !card.classList.contains('is-popped');
+        clearPopped(card);
+        card.classList.toggle('is-popped', willPop);
+        card.setAttribute('aria-pressed', willPop ? 'true' : 'false');
+    }
+
+    dishCards.forEach((card) => {
+        card.addEventListener('pointerup', (event) => {
+            if (event.pointerType === 'touch' || event.pointerType === 'pen') {
+                toggleCard(card);
+            }
+        });
+
+        card.addEventListener('mouseleave', () => {
+            if (card.classList.contains('is-popped')) {
+                card.classList.remove('is-popped');
+                card.setAttribute('aria-pressed', 'false');
+            }
+        });
+
+        card.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                toggleCard(card);
+            } else if (event.key === 'Escape') {
+                clearPopped();
+            }
+        });
     });
 
-    prevBtn.addEventListener('click', () => {
-        const pageWidth = sliderContainer.clientWidth;
-        sliderContainer.scrollBy({ left: -pageWidth, behavior: 'smooth' });
+    document.addEventListener('pointerdown', (event) => {
+        if (!event.target.closest('.dish-card')) {
+            clearPopped();
+        }
     });
 
-    sliderContainer.addEventListener('scroll', updateArrowState);
-    updateArrowState();
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            clearPopped();
+        }
+    });
 });
