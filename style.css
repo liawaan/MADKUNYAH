@@ -433,12 +433,12 @@ button,
 /* Tablet Layout */
 @media (max-width: 900px) {
     .menu-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 2rem 1.5rem;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.25rem;
     }
 
     .plate-img-wrap {
-        width: min(100%, 240px);
+        width: min(100%, 210px);
     }
 
     .storefront-overlay {
@@ -458,32 +458,45 @@ button,
         white-space: nowrap;
     }
 
+    .menu-container {
+        padding: 0 0.75rem;
+    }
+
     .menu-grid {
-        grid-template-columns: 1fr;
-        gap: 2.25rem;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(0.45rem, 2vw, 0.9rem);
     }
 
     .dish-card {
-        max-width: 320px;
-        width: 100%;
-        margin: 0 auto;
+        min-width: 0;
+        padding: 0.35rem 0.15rem 0.5rem;
+    }
+
+    .dish-card.is-popped {
+        transform: translateY(-10px) scale(1.05);
+    }
+
+    .dish-card:active {
+        transform: translateY(-8px) scale(1.04);
     }
 
     .plate-img-wrap {
-        width: min(100%, 230px);
-        margin-bottom: 1rem;
+        width: min(100%, 118px);
+        margin-bottom: 0.65rem;
     }
 
     .dish-title {
-        font-size: 1.05rem;
+        font-size: clamp(0.66rem, 2.5vw, 0.85rem);
+        margin-bottom: 0.2rem;
     }
 
     .dish-desc {
-        font-size: 0.9rem;
+        font-size: clamp(0.6rem, 2.1vw, 0.74rem);
+        margin-bottom: 0.25rem;
     }
 
     .dish-price {
-        font-size: 1.08rem;
+        font-size: clamp(0.7rem, 2.5vw, 0.88rem);
     }
 
     .storefront-section {
